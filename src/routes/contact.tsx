@@ -99,8 +99,7 @@ function ContactPage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Follow us</p>
             <div className="mt-3 flex gap-3">
-              <a href={SITE.socials.instagram1} target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-border p-3 hover:border-primary hover:text-primary"><Instagram className="h-5 w-5" /></a>
-              <a href={SITE.socials.instagram2} target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-border p-3 hover:border-primary hover:text-primary"><Instagram className="h-5 w-5" /></a>
+              <a href={SITE.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-border p-3 hover:border-primary hover:text-primary"><Instagram className="h-5 w-5" /></a>
               <a href={SITE.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="rounded-full border border-border p-3 hover:border-primary hover:text-primary"><Youtube className="h-5 w-5" /></a>
               <a href={SITE.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full border border-border p-3 hover:border-primary hover:text-primary"><Facebook className="h-5 w-5" /></a>
             </div>
