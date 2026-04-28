@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet, useMatches } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { services } from "@/data/services";
@@ -12,15 +12,8 @@ export const Route = createFileRoute("/services")({
       { property: "og:description", content: "Explore our complete photography & videography services." },
     ],
   }),
-  component: ServicesLayout,
+  component: ServicesIndex,
 });
-
-function ServicesLayout() {
-  const matches = useMatches();
-  const isChild = matches.some((m) => m.routeId === "/services/$slug");
-  if (isChild) return <Outlet />;
-  return <ServicesIndex />;
-}
 
 function ServicesIndex() {
   return (
