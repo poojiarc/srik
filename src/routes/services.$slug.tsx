@@ -4,7 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { getService, services } from "@/data/services";
 import { waLink } from "@/lib/site";
 
-export const Route = createFileRoute("/services/")({
+export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
     const service = getService(params.slug);
     if (!service) throw notFound();
