@@ -12,8 +12,7 @@ export const SITE = {
     pin: "522265",
   },
   socials: {
-    instagram1: "https://www.instagram.com/sdsrikanth144",
-    instagram2: "https://www.instagram.com/srikanthphotostudio9",
+    instagram: "https://www.instagram.com/srikanthphotostudio9",
     youtube: "https://www.youtube.com/channel/UCIKGGhU3YisKMrWj_qlheSQ",
     facebook: "https://www.facebook.com/",
   },

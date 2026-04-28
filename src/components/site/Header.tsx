@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Home, Info, Camera, Image as ImageIcon, MessageSquare, Phone } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { SITE } from "@/lib/site";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", icon: Home },
+  { to: "/about", label: "About", icon: Info },
+  { to: "/services", label: "Services", icon: Camera },
+  { to: "/gallery", label: "Gallery", icon: ImageIcon },
+  { to: "/contact", label: "Contact", icon: MessageSquare },
 ] as const;
 
 export function Header() {
@@ -32,8 +32,9 @@ export function Header() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="group relative text-sm font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
+              className="group relative inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
             >
+              <n.icon className="h-4 w-4" />
               {n.label}
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full group-data-[status=active]:w-full" />
             </Link>
@@ -42,9 +43,9 @@ export function Header() {
 
         <a
           href={`tel:${SITE.phoneIntl}`}
-          className="hidden rounded-full bg-gradient-red px-5 py-2 text-sm font-semibold text-primary-foreground shadow-elegant transition hover:opacity-90 md:inline-flex"
+          className="hidden items-center gap-2 rounded-full bg-gradient-red px-5 py-2 text-sm font-semibold text-primary-foreground shadow-elegant transition hover:opacity-90 md:inline-flex"
         >
-          Call Now
+          <Phone className="h-4 w-4" /> Call Now
         </a>
 
         <button
@@ -65,9 +66,9 @@ export function Header() {
                 to={n.to}
                 activeOptions={{ exact: n.to === "/" }}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-3 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-foreground data-[status=active]:text-primary"
+                className="flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-foreground data-[status=active]:text-primary"
               >
-                {n.label}
+                <n.icon className="h-4 w-4" /> {n.label}
               </Link>
             ))}
             <a
