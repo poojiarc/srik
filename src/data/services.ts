@@ -50,7 +50,7 @@ export const services: Service[] = [
     hero: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=1600&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=1200&q=80",
-      "https://images.unsplash.com/photo-1544776193-0dd5b6f63d4d?w=1200&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy8hAzeZc6QZIjtwfM_734_8knSsRno6p8mA&s",
       "https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?w=1200&q=80",
     ],
     cta: "Book Baby Shoot",
@@ -68,9 +68,9 @@ export const services: Service[] = [
       "Ritual highlights",
       "Album design",
     ],
-    hero: "https://images.unsplash.com/photo-1604608672516-f1b9b1d1eaa1?w=1600&q=80",
+    hero: "https://www.jaihindhphotography.com/wp-content/uploads/2025/03/Puberty-Photography-9.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=1200&q=80",
+      "https://sidphoto.in/wp-content/uploads/2024/09/WhatsApp-Image-2024-09-23-at-15.46.39-22.jpeg",
       "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=1200&q=80",
     ],
     cta: "Book Event Coverage",
