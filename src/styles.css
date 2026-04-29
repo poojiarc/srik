@@ -29,8 +29,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playwrite NZ", cursive;
+  --font-sans: "Playwrite NZ", cursive;
 }
 
 :root {

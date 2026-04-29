@@ -1,22 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { Phone, Mail, MapPin, Instagram, Youtube, Facebook, Send } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { SITE, waLink } from "@/lib/site";
 import { services } from "@/data/services";
-
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | Sri Kanth Photo Studio Repalle" },
-      { name: "description", content: "Contact Sri Kanth Photo Studio in Repalle. Call 8978104144 or send a WhatsApp enquiry today." },
-      { property: "og:title", content: "Contact Sri Kanth Photo Studio" },
-      { property: "og:description", content: "Get in touch for bookings, enquiries and quotes." },
-    ],
-  }),
-  component: ContactPage,
-});
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is required").max(80),
@@ -26,7 +13,7 @@ const schema = z.object({
   message: z.string().trim().min(5, "Message is too short").max(800),
 });
 
-function ContactPage() {
+export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
 

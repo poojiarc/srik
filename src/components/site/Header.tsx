@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, Home, Info, Camera, Image as ImageIcon, MessageSquare, Phone } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
@@ -14,6 +14,12 @@ const nav = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
@@ -27,18 +33,26 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className="group relative inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
-            >
-              <n.icon className="h-4 w-4" />
-              {n.label}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full group-data-[status=active]:w-full" />
-            </Link>
-          ))}
+          {nav.map((n) => {
+            const active = isActive(n.to);
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                className={`group relative inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider transition-colors hover:text-foreground ${
+                  active ? "text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                <n.icon className="h-4 w-4" />
+                {n.label}
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                    active ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
         <a
@@ -60,17 +74,21 @@ export function Header() {
       {open && (
         <div className="border-t border-border bg-background md:hidden">
           <nav className="flex flex-col px-4 py-3">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                activeOptions={{ exact: n.to === "/" }}
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-foreground data-[status=active]:text-primary"
-              >
-                <n.icon className="h-4 w-4" /> {n.label}
-              </Link>
-            ))}
+            {nav.map((n) => {
+              const active = isActive(n.to);
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium uppercase tracking-wider transition-colors ${
+                    active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <n.icon className="h-4 w-4" /> {n.label}
+                </Link>
+              );
+            })}
             <a
               href={`tel:${SITE.phoneIntl}`}
               className="mt-2 rounded-md bg-gradient-red px-3 py-3 text-center text-sm font-semibold text-primary-foreground"

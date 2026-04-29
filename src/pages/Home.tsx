@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Camera, Award, Sparkles, IndianRupee, Phone, Mail, MapPin } from "lucide-react";
@@ -6,26 +6,13 @@ import { Reveal } from "@/components/site/Reveal";
 import { services } from "@/data/services";
 import { SITE, waLink } from "@/lib/site";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Sri Kanth Photo Studio | Wedding & Event Photography Repalle" },
-      { name: "description", content: "Traditional & cinematic wedding, baby, birthday and event photography in Repalle. Book Sri Kanth Photo Studio today." },
-      { property: "og:title", content: "Sri Kanth Photo Studio | Photography in Repalle" },
-      { property: "og:description", content: "Capturing Moments, Creating Memories. Wedding, baby, birthday and event photography." },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80" },
-    ],
-  }),
-  component: HomePage,
-});
-
 const heroImages = [
   "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80",
   "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=1920&q=80",
   "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1920&q=80",
 ];
 
-function HomePage() {
+export default function Home() {
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % heroImages.length), 5000);
@@ -177,8 +164,7 @@ function HomePage() {
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.06}>
               <Link
-                to="/services/$slug"
-                params={{ slug: s.slug }}
+                to={`/services/${s.slug}`}
                 className="hover-lift group block overflow-hidden rounded-2xl border border-border bg-card"
               >
                 <div className="img-zoom aspect-[4/3] overflow-hidden">

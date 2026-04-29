@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Instagram, Youtube, Facebook, Phone, Mail, MapPin, Heart, Home, Info, Camera, Image as ImageIcon, MessageSquare } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { SITE } from "@/lib/site";
@@ -23,27 +23,27 @@ export function Footer() {
         <div>
           <h4 className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">Quick Links</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Home className="h-4 w-4" /> Home</Link></li>
-            <li><Link to="/about" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Info className="h-4 w-4" /> About</Link></li>
-            <li><Link to="/services" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Camera className="h-4 w-4" /> Services</Link></li>
-            <li><Link to="/gallery" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><ImageIcon className="h-4 w-4" /> Gallery</Link></li>
-            <li><Link to="/contact" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><MessageSquare className="h-4 w-4" /> Contact</Link></li>
+            <li><Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Home className="h-5 w-5" /> Home</Link></li>
+            <li><Link to="/about" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Info className="h-5 w-5" /> About</Link></li>
+            <li><Link to="/services" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><Camera className="h-5 w-5" /> Services</Link></li>
+            <li><Link to="/gallery" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><ImageIcon className="h-5 w-5" /> Gallery</Link></li>
+            <li><Link to="/contact" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><MessageSquare className="h-5 w-5" /> Contact</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">Contact</h4>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2">
-              <Phone className="mt-0.5 h-4 w-4 text-primary" />
+            <li className="flex items-start gap-3">
+              <Phone className="mt-1 h-6 w-6 shrink-0 text-primary" />
               <a href={`tel:${SITE.phoneIntl}`} className="hover:text-foreground">{SITE.phone}</a>
             </li>
-            <li className="flex items-start gap-2">
-              <Mail className="mt-0.5 h-4 w-4 text-primary" />
+            <li className="flex items-start gap-3">
+              <Mail className="mt-1.5 h-6 w-6 shrink-0 text-primary" />
               <a href={`mailto:${SITE.email}`} className="hover:text-foreground break-all">{SITE.email}</a>
             </li>
-            <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-1.5 h-6 w-6 shrink-0 text-primary" />
               <span>{SITE.address.line1}, {SITE.address.line2}, {SITE.address.city} – {SITE.address.pin}</span>
             </li>
           </ul>

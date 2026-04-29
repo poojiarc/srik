@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -8,19 +7,7 @@ import { gallery, type GalleryItem } from "@/data/gallery";
 const categories = ["All", "Weddings", "Baby Shoots", "Events", "Cinematic"] as const;
 type Cat = typeof categories[number];
 
-export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery | Sri Kanth Photo Studio" },
-      { name: "description", content: "Explore our portfolio — weddings, baby shoots, events and cinematic shots from Sri Kanth Photo Studio." },
-      { property: "og:title", content: "Gallery | Sri Kanth Photo Studio" },
-      { property: "og:description", content: "Photography portfolio: weddings, babies, events, cinematic." },
-    ],
-  }),
-  component: GalleryPage,
-});
-
-function GalleryPage() {
+export default function Gallery() {
   const [cat, setCat] = useState<Cat>("All");
   const [active, setActive] = useState<GalleryItem | null>(null);
   const items = cat === "All" ? gallery : gallery.filter((g) => g.category === cat);

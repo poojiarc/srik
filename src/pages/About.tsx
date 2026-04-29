@@ -1,21 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Check, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About | Sri Kanth Photo Studio Repalle" },
-      { name: "description", content: "Founded 9 Nov 2021 with 20+ years experience. Trusted Repalle photography studio for weddings, events and family moments." },
-      { property: "og:title", content: "About Sri Kanth Photo Studio" },
-      { property: "og:description", content: "20+ years of photography experience. Traditional & cinematic coverage in Repalle." },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=1600&q=80" },
-    ],
-  }),
-  component: AboutPage,
-});
-
-function AboutPage() {
+export default function About() {
   return (
     <>
       <section className="relative h-[40vh] min-h-[280px] overflow-hidden">
