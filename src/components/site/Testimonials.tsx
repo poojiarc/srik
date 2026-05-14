@@ -36,23 +36,41 @@ const reviews = [
     role: "వెడ్డింగ్ క్లయింట్",
     text: "మా పెళ్లి ఫోటోలు అద్భుతంగా వచ్చాయి! సినిమాటిక్ వీడియో చూసిన ప్రతి ఒక్కరూ మెచ్చుకున్నారు. టీమ్ చాలా ప్రొఫెషనల్‌గా పనిచేశారు.",
     rating: 5,
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
+    avatar: "couple" as const,
   },
   {
     name: "లక్ష్మి దేవి",
     role: "బేబీ షూట్",
     text: "మా బాబు మొదటి బర్త్‌డే ఫోటోలు చాలా ముద్దుగా వచ్చాయి. ప్రతి క్షణాన్ని అందంగా బంధించారు. ధన్యవాదాలు శ్రీకాంత్ గారు!",
     rating: 5,
-    img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80",
+    avatar: "girl" as const,
   },
   {
     name: "వెంకటేశ్వర్లు",
     role: "హౌస్ వార్మింగ్",
     text: "గృహప్రవేశ ఫంక్షన్ ఆల్బమ్ చాలా గ్రాండ్‌గా ఉంది. తక్కువ ధరలో నాణ్యమైన సర్వీస్. రెపల్లెలో బెస్ట్ స్టూడియో!",
     rating: 5,
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
+    avatar: "boy" as const,
   },
 ];
+
+function AnimatedAvatar({ kind }: { kind: "boy" | "girl" | "couple" }) {
+  const faces = {
+    boy: { bg: "from-sky-400 to-indigo-500", emoji: "👦" },
+    girl: { bg: "from-pink-400 to-rose-500", emoji: "👧" },
+    couple: { bg: "from-amber-400 to-rose-500", emoji: "💑" },
+  } as const;
+  const f = faces[kind];
+  return (
+    <motion.div
+      animate={{ y: [0, -3, 0], rotate: [0, -3, 3, 0] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      className={`flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br ${f.bg} text-2xl shadow-elegant`}
+    >
+      <span aria-hidden>{f.emoji}</span>
+    </motion.div>
+  );
+}
 
 export function Testimonials() {
   const [ratings, setRatings] = useState<number[]>(Array(questions.length).fill(0));
@@ -64,7 +82,7 @@ export function Testimonials() {
     setTags((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]));
 
   const setRating = (qi: number, v: number) =>
-    setRatings((p) => p.map((r, i) => (i === qi ? v : r)));
+    setRatings((p) => p.map((r, i) => (i === qi ? (r === v ? 0 : v) : r)));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +116,7 @@ export function Testimonials() {
               >
                 <Quote className="absolute right-5 top-5 h-8 w-8 text-primary/20" />
                 <div className="flex items-center gap-3">
-                  <img src={r.img} alt={r.name} className="h-12 w-12 rounded-full object-cover" />
+                  <AnimatedAvatar kind={r.avatar} />
                   <div>
                     <p className="font-telugu font-semibold text-foreground">{r.name}</p>
                     <p className="font-telugu text-xs text-muted-foreground">{r.role}</p>
