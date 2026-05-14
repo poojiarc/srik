@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { gallery, type GalleryItem } from "@/data/gallery";
+import { Testimonials } from "@/components/site/Testimonials";
 
 const categories = ["All", "Weddings", "Baby Shoots", "Events", "Cinematic"] as const;
 type Cat = typeof categories[number];
@@ -84,6 +85,8 @@ function GalleryPage() {
           Click any image to view larger.
         </Reveal>
       </section>
+
+      <Testimonials />
 
       <AnimatePresence>
         {active && (
