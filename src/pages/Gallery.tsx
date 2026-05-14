@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
+import { Testimonials } from "@/components/site/Testimonials";
 import { gallery, type GalleryItem } from "@/data/gallery";
 
 const categories = ["All", "Weddings", "Baby Shoots", "Events", "Cinematic"] as const;
@@ -71,6 +72,8 @@ export default function Gallery() {
           Click any image to view larger.
         </Reveal>
       </section>
+
+      <Testimonials />
 
       <AnimatePresence>
         {active && (
