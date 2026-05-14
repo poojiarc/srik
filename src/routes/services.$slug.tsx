@@ -81,7 +81,7 @@ function ServiceDetailPage() {
         <Reveal className="mt-12">
           <h2 className="font-serif text-2xl md:text-3xl">What's Included</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {service.includes.map((it) => (
+            {service.includes.map((it: string) => (
               <li key={it} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <Check className="h-4 w-4" />
@@ -95,7 +95,7 @@ function ServiceDetailPage() {
         <Reveal className="mt-14">
           <h2 className="font-serif text-2xl md:text-3xl">Gallery</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {service.gallery.map((g, i) => (
+            {service.gallery.map((g: string, i: number) => (
               <div key={i} className="img-zoom aspect-[4/3] overflow-hidden rounded-xl">
                 <img src={g} alt={`${service.title} ${i + 1}`} className="h-full w-full object-cover" loading="lazy" />
               </div>
