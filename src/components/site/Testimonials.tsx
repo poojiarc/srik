@@ -97,7 +97,7 @@ export function Testimonials() {
   };
 
   return (
-    <section className="border-t border-border bg-card">
+    <section id="feedback" className="border-t border-border bg-card">
       <div className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
         {/* Existing testimonials */}
         <Reveal className="text-center">

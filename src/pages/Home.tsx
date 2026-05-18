@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Camera, Award, Sparkles, IndianRupee, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Camera, Award, Sparkles, IndianRupee, Phone, Mail, MapPin, MessageSquare } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { services } from "@/data/services";
 import { SITE, waLink } from "@/lib/site";
@@ -199,18 +199,19 @@ export default function Home() {
             <span className="text-sm font-semibold uppercase tracking-widest text-primary">Get In Touch</span>
             <h2 className="mt-3 font-serif text-4xl md:text-5xl">Let's Create Together</h2>
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: Phone, title: "Call Us", value: SITE.phone, href: `tel:${SITE.phoneIntl}` },
               { icon: Mail, title: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+              { icon: MessageSquare, title: "Feedback Review", value: "Share your experience", href: "/gallery#feedback" },
               { icon: MapPin, title: "Visit Us", value: `${SITE.address.city} – ${SITE.address.pin}`, href: "/contact" },
             ].map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.08}>
+              <Reveal key={c.title} delay={i * 0.08} className="h-full">
                 <a
                   href={c.href}
-                  className="hover-lift block rounded-2xl border border-border bg-background p-7 text-center"
+                  className="hover-lift flex h-full flex-col items-center rounded-2xl border border-border bg-background p-7 text-center"
                 >
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  <div className="mx-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                     <c.icon className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 font-serif text-lg">{c.title}</h3>
