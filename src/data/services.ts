@@ -68,7 +68,7 @@ export const services: Service[] = [
       "Ritual highlights",
       "Album design",
     ],
-    hero: "https://www.jaihindhphotography.com/wp-content/uploads/2025/03/Puberty-Photography-9.jpg",
+    hero: "https://i.ytimg.com/vi/zmemPniGTnY/maxresdefault.jpg",
     gallery: [
       "https://sidphoto.in/wp-content/uploads/2024/09/WhatsApp-Image-2024-09-23-at-15.46.39-22.jpeg",
       "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=1200&q=80",
